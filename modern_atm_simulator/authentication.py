@@ -27,9 +27,11 @@ def register_account(first_name, last_name, email, rut, pin):
 
     # If the all data is correct
     else:
-        
+
+        # Create an account
         user = Account(first_name=first_name, last_name=last_name, email=email, rut=rut, pin=pin)
 
+        # Save the newly created account
         accounts.update({
             "Nombre": user.first_name,
             "Apellido": user.last_name,
@@ -45,10 +47,10 @@ def register_account(first_name, last_name, email, rut, pin):
 def login_account(enter_email, enter_pin):
 
     # Loop through each account in accounts registered
-    for account in accounts:
+    for account in accounts.values():
         
         # If the email and pin is incorrect
-        if enter_email != account.email and enter_pin != account.pin:
+        if enter_email != account["Email"] and enter_pin != account["PIN"]:
 
             # Indicate that the email and pin is incorrect
             print("El email y el PIN son incorrectos")
