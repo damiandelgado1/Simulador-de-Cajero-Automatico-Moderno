@@ -1,85 +1,125 @@
 # Import the financial account of the user account and the store accounts
-from account import Financial_Account
 from authentication import accounts
 
-# Call the financial account object
-current_balance_account = Financial_Account()
-
-# Create a dictionary to store the all transactions
-transactions = {}
+# Create a list to store all made transactions
+transactions = []
 
 # Deposit money to the user account
-def deposit_money(amount_money):
-
+def deposit_money(current_balance, operation_type, amount_money, account_name, operation_state):
+    
     # If the amount of money entered to deposit in the user account is minor or equal to zero
     if amount_money <= 0:
 
         # The amount of money to deposit can't to be zero
-        print("La cantidad de dinero ingresada para depositar debe ser mayor a cero")
+        print("La cantidad de dinero ingresada para depositar no debe ser menor o igual a cero")
+        return current_balance
 
-    # If the amount of money is major to zero
+    # If the amount of money is major correctly
     else:
 
-        # Add the amount money enter to the current balance of the financial account by the user account
-        current_balance_account.current_balance += amount_money
+        # Add the amount money enter to the current balance of the user account
+        current_balance += amount_money
+
+        # Save the deposit money to the transactions
+        transactions.append({
+            "Tipo de Operacion": operation_type,
+            "Cantidad de Dinero Depositado": amount_money,
+            "Cuenta de Destino": account_name,
+            "Estado de la Operacion": operation_state
+        })
 
         # Indicate that the amount money to deposit was made successfully
-        print(f"Se han depositado ${amount_money} al saldo de la cuenta del usuario")
-        print(f"El Saldo Actual de la Cuenta del Usuario es: ${current_balance_account.current_balance}")
+        print(f"Se han depositado ${amount_money} al saldo de la cuenta de {account_name}")
+        return current_balance
 
 # Withdraw money by the account
-def withdraw_money(amount_money):
-
-    # If the amount money to withdrawn is major to the current amount money
-    if amount_money > current_balance_account.current_balance:
-
-        # Indicate that the amount money to withdrawn is major to the current amount money of the account
-        print("La cantidad de dinero a retirar es mayor a la cantidad de dinero actual de la cuenta")
+def withdraw_money(current_balance, operation_type, amount_money, account_name, operation_state):
 
     # If the amount money to withdrawn is minor or equal to zero
-    elif amount_money <= 0:
+    if amount_money <= 0:
 
         # Indicate that the money to withdrawn must not be minor or equal to zero
         print("La cantidad de dinero a retirar no debe ser menor o igual a 0")
+        return current_balance
+
+    # If the amount money is major to the current balance
+    elif amount_money > current_balance:
+
+        # Indicate that the money to withdrawn is major to the current balance in the account
+        print("Saldo insuficiente para realizar el retiro")
+        return current_balance
 
     # If the amount money is correctly
     else:
 
         # Subtract the amount money to be withdrawn by the user account
-        current_balance_account.current_balance -= amount_money
+        current_balance -= amount_money
 
-        # Indicate that the amount money was made successfully
-        print(f"Se han retirado ${amount_money} del saldo de la cuenta del usuario")
+        # Save the withdraw money to the transactions
+        transactions.append({
+            "Tipo de Operacion": operation_type,
+            "Cantidad de Dinero Retirado": amount_money,
+            "Cuenta de Destino": account_name,
+            "Estado de la Operacion": operation_state
+        })
+
+        # Indicate that the amount money to withdraw was made successfully
+        print(f"Se han retirado ${amount_money} del saldo de la cuenta de {account_name}")
+        return current_balance
 
 # Make transfer to the account
-def transfer_money(name, amount_money):
+def transfer_money(current_balance, operation_type, account_name, amount_money, operation_state):
 
-    # Loop through each account in the accounts store
-    for account in accounts.values():
+    # If the amount money to transfer is minor or equal to zero
+    if amount_money <= 0:
 
-        # If the name account to which you want to transfer money is incorrectly
-        if name != account["Nombre"]:
+        # Indicate that the amount money to transfer must not be minor or equal to zero
+        print("La cantidad de dinero que quiere transferir no debe ser menor o igual a cero")
+        return current_balance
 
-            # Indicate that the name of account is incorrectly
-            print("El Nombre de la Cuenta a la que se quiere hacer la transferencia es incorrecta")
+    # If the amount money is minor or equal to zero
+    elif amount_money > current_balance:
 
-        # If the amount money is minor or equal to zero
-        elif amount_money <= 0:
+        # Indicate that the transfer amount money is major to the current balance
+        print("El dinero que se quiere transferir es mayor a la cantidad de dinero actual")
+        return current_balance
 
-            # Indicate that the transfer amount money must not be minor or equal to zero
-            print("El dinero que se quiere transferir no debe ser menor o igual a cero")
+    # If the account name it's not exists in the modern automated teller machine simulator
+    elif account_name != accounts.get("Nombre"):
+        
+        print("La cuenta de destino es incorrecta")
+        return current_balance
 
-        # If the amount money is major to 0 and the user account to make transfer is correctly
-        else:
+    # If the amount money to make transfer is correctly
+    else:
+        
+        # Transfer the money to the user account
+        current_balance -= amount_money
 
-            # Transfer the money to the user account
-            current_balance_account.current_balance += amount_money
-            
-            # Indicate that the transfer make successfully
-            print(f"La transferencia se realizo correctamente")
+        # Save the transfer money to the transactions
+        transactions.append({
+            "Tipo de Operacion": operation_type,
+            "Cantidad de Dinero Transferido": amount_money,
+            "Cuenta de Destino": account_name,
+            "Estado de la Operacion": operation_state
+        })
+
+        # Indicate that the amount money to transfer was made successfully
+        print(f"Se han transferido ${amount_money} a la cuenta de {account_name}")
+        return current_balance
 
 # Query the current balance
-def query_current_balance():
+def query_current_balance(total_balance):
 
     # Display the current balance of the user
-    print(f"El saldo actual es {current_balance_account.current_balance}")
+    return print(f"El saldo actual es ${total_balance}")
+
+# View the all made transactions
+def view_transactions_history():
+
+    # Display the transactions history
+    for transaction in transactions:
+        print("Historial de Transacciones")
+        
+        for key, value in transaction.items():
+            print(f"{key}: {value}")
