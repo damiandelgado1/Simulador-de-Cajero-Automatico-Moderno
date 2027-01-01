@@ -41,16 +41,16 @@ def register_account(first_name, last_name, email, rut, pin):
 # Enter data to login account
 def login_account(email, pin):
 
-    # If the email and pin is incorrect
+    # If the email or pin is incorrect
     if email != accounts["Email"] or pin != accounts["PIN"]:
 
-        # Indicate that the email and pin is incorrect
-        print("El email y el PIN son incorrectos")
+        # Indicate that the data is incorrect
+        print("Los datos de inicio de sesion son incorrectos")
         return None
 
     # If the email and pin is correct
     else:
 
-        # Indicate that the email and pin is correct
+        # Indicate that the data is correct
         print("Sesion Iniciada correctamente")
         return accounts["Nombre"]
